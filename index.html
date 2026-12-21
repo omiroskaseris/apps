@@ -84,7 +84,7 @@ nav a span,nav button span{border-bottom:1px solid transparent;padding-bottom:3p
 nav a:hover,nav button:hover,nav [aria-current]{color:var(--ink)}
 nav [aria-current] span{border-color:var(--ink)}
 h1{font-size:28px;line-height:1.1}
-h1 a{text-decoration:none}
+h1 a{font-family:"Cambria Math","STIX Two Math","Noto Sans Math",serif;font-size:32px;text-decoration:none}
 @media(max-width:560px){header{flex-direction:column-reverse;align-items:flex-start;padding:20px 16px 10px}}
 </style>
 <header class="caps">
@@ -93,7 +93,7 @@ h1 a{text-decoration:none}
     <a href="#about" id="n-about"><span data-t="about"></span></a>
     <button id="lang" type="button"><span></span></button>
   </nav>
-  <h1><a href="#apps" data-t="name"></a></h1>
+  <h1><a href="#apps" aria-label="Omiros" data-t="name"></a></h1>
 </header>
 
 <style>
@@ -141,7 +141,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;pa
 <script>
 {
 const T = {
-  name: ["Omiros", "Ομηρος"], apps: ["Apps", "Εφαρμογες"], about: ["About", "Σχετικα"],
+  name: ["𝒪ℳℋℛ𝒪𝒮", "𝒪ℳℋℛ𝒪𝒮"], apps: ["Apps", "Εφαρμογες"], about: ["About", "Σχετικα"],
   foot: ["Omiros, Cyprus", "Όμηρος, Κύπρος"],
   note: ["Covers are illustrations, not screenshots.", "Τα εξώφυλλα είναι εικονογραφήσεις, όχι στιγμιότυπα."],
   dev: ["In development", "Σε ανάπτυξη"], ok: ["Available", "Διαθέσιμο"],
