@@ -24,7 +24,7 @@ h1,h2,h3,p,ul{margin:0;font-weight:400}
    version : "" hides the version line
    link    : "" shows "In development"; a URL shows "Available" and a download link
    web     : optional; URL of an online version, shows "Open web version"
-   page    : optional; a page with pictures and all features, shows "Pictures and features"
+   page    : optional; a page of its own, opened directly from the wall
    legal   : optional; [["privacy.html","privacy"],["license.html","license"]] adds the legal links
    cover   : image file for the wall; empty = the built-in illustration
    shots   : image files or URLs, e.g. ["shot1.png"]; empty = section hidden
@@ -145,7 +145,7 @@ const T = {
   foot: ["Omiros, Cyprus", "Όμηρος, Κύπρος"],
   note: ["Covers are illustrations, not screenshots.", "Τα εξώφυλλα είναι εικονογραφήσεις, όχι στιγμιότυπα."],
   dev: ["In development", "Σε ανάπτυξη"], ok: ["Available", "Διαθέσιμο"],
-  page: ["Pictures and features", "Εικόνες και λειτουργίες (αγγλικά)"],
+
   online: ["Web version online", "Διαθέσιμη στο web"], open: ["Open web version", "Άνοιγμα στο web"],
   legal: ["Legal", "Νομικά"], privacy: ["Privacy notice", "Πολιτική απορρήτου (αγγλικά)"], license: ["License agreement", "Άδεια χρήσης (αγγλικά)"],
   feat: ["Features", "Λειτουργίες"], req: ["Requirements", "Απαιτήσεις"], shots: ["Screenshots", "Στιγμιότυπα"],
@@ -254,24 +254,24 @@ try { L = localStorage.getItem("lang") === "el" ? 1 : 0; } catch {}
 const t = k => T[k][L], x = p => esc(p[L]);
 const cover = a => a.cover ? `<img class="art" src="${esc(a.cover)}" alt="">` : ART[a.id] ? ART[a.id]() : "";
 
-const wall = () => `<div class="wall">${APPS.map(a => `<a class="tile" href="#${esc(a.id)}">${cover(a)}<div class="cap"><h2 class="caps">${esc(a.name)}</h2><p>${x(a.desc)}</p></div></a>`).join("")}</div>`;
+const url = a => a.page ? esc(a.page) : "#" + esc(a.id); const wall = () => `<div class="wall">${APPS.map(a => `<a class="tile" href="${url(a)}">${cover(a)}<div class="cap"><h2 class="caps">${esc(a.name)}</h2><p>${x(a.desc)}</p></div></a>`).join("")}</div>`;
 
 const app = a => { const nx = APPS[(APPS.indexOf(a) + 1) % APPS.length];
   return `<div class="hero">${cover(a)}</div><article class="page"><h2 class="caps" tabindex="-1">${esc(a.name)}</h2><p class="lead">${x(a.desc)}</p>
-  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}${a.page ? `<a class="dl" href="${esc(a.page)}">${t("page")}</a>` : ""}
+  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}
   <div class="cols"><section><h3>${t("feat")}</h3><ul>${a.features.map(i => `<li>${x(i)}</li>`).join("")}</ul></section>
   <section><h3>${t("info")}</h3><ul class="fact"><li><span>${t("plat")}</span><span>${esc(a.platform)}</span></li>${a.version ? `<li><span>${t("ver")}</span><span>${esc(a.version)}</span></li>` : ""}<li><span>${t("stat")}</span><span>${a.link ? t("ok") : a.web ? t("online") : t("dev")}</span></li></ul>
   <h3>${t("req")}</h3><ul><li>${x(a.needs)}</li></ul>${a.legal ? `<h3 style="margin-top:32px">${t("legal")}</h3><ul>${a.legal.map(l => `<li><a href="${esc(l[0])}">${t(l[1])}</a></li>`).join("")}</ul>` : ""}</section>
   ${a.shots.length ? `<section class="wide"><h3>${t("shots")}</h3><div class="shots">${a.shots.map(s => `<img src="${esc(s)}" alt="${esc(a.name)}" loading="lazy">`).join("")}</div></section>` : ""}
   ${a.log.length ? `<section class="wide"><h3>${t("log")}</h3><ul>${a.log.map(l => `<li>${esc(l[0])}, ${esc(l[1])}: ${x(l[2])}</li>`).join("")}</ul></section>` : ""}</div>
-  <div class="next caps"><a href="#apps">${t("all")}</a><a href="#${esc(nx.id)}">${esc(nx.name)}</a></div></article>`; };
+  <div class="next caps"><a href="#apps">${t("all")}</a><a href="${url(nx)}">${esc(nx.name)}</a></div></article>`; };
 
 const about = () => `<article class="page"><h2 tabindex="-1">${t("role")}</h2><p class="lead">${t("line")}</p>
   <div class="cols"><section><h3>${t("field")}</h3><ul>${WORK.map(w => `<li>${x(w)}</li>`).join("")}</ul></section>
   <section><h3>${t("edu")}</h3><ul><li>${t("deg")}</li></ul>${CONTACT.github || CONTACT.email ? `<h3 style="margin-top:32px">${t("contact")}</h3><ul>${CONTACT.github ? `<li><a href="${esc(CONTACT.github)}">GitHub</a></li>` : ""}${CONTACT.email ? `<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>` : ""}</ul>` : ""}</section></div></article>`;
 
 function draw(moved) {
-  const h = location.hash.slice(1), a = APPS.find(a => a.id === h), ab = h === "about";
+  const h = location.hash.slice(1), a = APPS.find(a => a.id === h), ab = h === "about"; if (a && a.page) return location.replace(a.page);
   document.documentElement.lang = L ? "el" : "en";
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   $("#lang span").textContent = L ? "EN" : "EL";
