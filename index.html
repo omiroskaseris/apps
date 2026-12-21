@@ -24,6 +24,7 @@ h1,h2,h3,p,ul{margin:0;font-weight:400}
    version : "" hides the version line
    link    : "" shows "In development"; a URL shows "Available" and a download link
    web     : optional; URL of an online version, shows "Open web version"
+   page    : optional; a page with pictures and all features, shows "Pictures and features"
    legal   : optional; [["privacy.html","privacy"],["license.html","license"]] adds the legal links
    cover   : image file for the wall; empty = the built-in illustration
    shots   : image files or URLs, e.g. ["shot1.png"]; empty = section hidden
@@ -32,6 +33,7 @@ const CONTACT = { github: "", email: "omiroskaseris@gmail.com" };
 
 const APPS = [
   { id: "pc-health-operator", name: "PC Health Operator", version: "v1.7", platform: "Windows", link: "", cover: "",
+    page: "pc-health-operator.html",
     legal: [["privacy.html", "privacy"], ["license.html", "license"]],
     desc: ["PC health monitoring with a robot companion and AI chat.",
            "Παρακολούθηση της υγείας του υπολογιστή, με ρομπότ-βοηθό και συνομιλία AI."],
@@ -143,6 +145,7 @@ const T = {
   foot: ["Omiros, Cyprus", "Όμηρος, Κύπρος"],
   note: ["Covers are illustrations, not screenshots.", "Τα εξώφυλλα είναι εικονογραφήσεις, όχι στιγμιότυπα."],
   dev: ["In development", "Σε ανάπτυξη"], ok: ["Available", "Διαθέσιμο"],
+  page: ["Pictures and features", "Εικόνες και λειτουργίες (αγγλικά)"],
   online: ["Web version online", "Διαθέσιμη στο web"], open: ["Open web version", "Άνοιγμα στο web"],
   legal: ["Legal", "Νομικά"], privacy: ["Privacy notice", "Πολιτική απορρήτου (αγγλικά)"], license: ["License agreement", "Άδεια χρήσης (αγγλικά)"],
   feat: ["Features", "Λειτουργίες"], req: ["Requirements", "Απαιτήσεις"], shots: ["Screenshots", "Στιγμιότυπα"],
@@ -255,7 +258,7 @@ const wall = () => `<div class="wall">${APPS.map(a => `<a class="tile" href="#${
 
 const app = a => { const nx = APPS[(APPS.indexOf(a) + 1) % APPS.length];
   return `<div class="hero">${cover(a)}</div><article class="page"><h2 class="caps" tabindex="-1">${esc(a.name)}</h2><p class="lead">${x(a.desc)}</p>
-  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}
+  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}${a.page ? `<a class="dl" href="${esc(a.page)}">${t("page")}</a>` : ""}
   <div class="cols"><section><h3>${t("feat")}</h3><ul>${a.features.map(i => `<li>${x(i)}</li>`).join("")}</ul></section>
   <section><h3>${t("info")}</h3><ul class="fact"><li><span>${t("plat")}</span><span>${esc(a.platform)}</span></li>${a.version ? `<li><span>${t("ver")}</span><span>${esc(a.version)}</span></li>` : ""}<li><span>${t("stat")}</span><span>${a.link ? t("ok") : a.web ? t("online") : t("dev")}</span></li></ul>
   <h3>${t("req")}</h3><ul><li>${x(a.needs)}</li></ul>${a.legal ? `<h3 style="margin-top:32px">${t("legal")}</h3><ul>${a.legal.map(l => `<li><a href="${esc(l[0])}">${t(l[1])}</a></li>`).join("")}</ul>` : ""}</section>

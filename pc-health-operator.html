@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Health Operator</title>
+<meta name="description" content="A Windows PC health monitor with a 3D desktop robot. It shows what is slowing your PC, in plain words.">
+<style>
+:root{color-scheme:dark;--bg:#121314;--ink:#efeeea;--dim:#a3a29d;--line:#37393b;--amber:#ffb020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.caps{text-transform:uppercase;letter-spacing:.09em}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:100px;padding:20px 35px}
+nav{display:flex;gap:26px;font-size:14px}nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}nav a:hover{color:var(--ink)}
+.site{font-size:28px;line-height:1.1;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:clamp(24px,4vw,48px) 16px 40px;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:400;margin:0}
+.ver{color:var(--dim);margin:14px 0 36px}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:400;line-height:1.2;margin:56px 0 12px}
+p{margin:0 0 14px;max-width:68ch}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;padding:30px 35px 44px;color:var(--dim);font-size:14px}
+@media(max-width:560px){header{flex-direction:column-reverse;align-items:flex-start;padding:20px 16px 10px}footer{padding-inline:16px}}
+@media print{:root{color-scheme:light;--bg:#fff;--ink:#000;--dim:#444;--line:#bbb}header,footer{display:none}}
+h3{font-size:15px;font-weight:600;margin:0 0 8px}
+.lead{font-size:20px;line-height:1.5;color:var(--dim);max-width:52ch;margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;padding:0;list-style:none;color:var(--dim);font-size:15px}.facts li{margin:0}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin-top:40px}
+figure{flex:0 0 100%;margin:0;scroll-snap-align:start;background:#0a0b0c}
+figure img{display:block;width:100%;height:min(62vh,640px);object-fit:contain}
+figcaption{padding:14px 2px 6px;background:var(--bg)}figcaption b{display:block;font-weight:600}figcaption span{color:var(--dim);font-size:15px}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--dim)}
+.ctl button{min-width:48px;min-height:44px;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}.ctl button:hover{border-color:var(--amber)}
+.need{border-left:3px solid var(--amber);padding:2px 0 2px 20px;margin-top:48px}.need h2{margin-top:0}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 40px;margin-top:22px}
+.feat section{border-top:1px solid var(--line);padding-top:16px}.feat ul{color:var(--dim);font-size:15.5px;padding-left:18px;margin:0}.feat li{margin-bottom:6px}
+@media(max-width:700px){.rail{align-items:flex-start}figure img{height:auto;max-height:70vh}}
+footer a{margin-right:22px}
+</style>
+</head>
+<body>
+<header class="caps"><nav><a href="./#apps">Apps</a><a href="./#about">About</a></nav><a class="site" href="./#apps">Omiros</a></header>
+<main>
+<h1>PC Health Operator</h1>
+<p class="lead">A PC health monitor with a 3D desktop robot. It tells you what is slowing your PC, in plain words, from measurements and not guesses.</p>
+<ul class="facts"><li>Version 1.7</li><li>Windows 10 and 11, 64-bit</li><li>In preparation for the Microsoft Store</li></ul>
+
+<div class="rail" id="rail" tabindex="0" role="region" aria-label="Pictures of the app">
+<figure><img src="pcho-assistant.jpg" width="1400" height="930" alt="Assistant"><figcaption><b>Assistant</b><span>A plain-language briefing of what needs your review, and the chat with the robot. Real Windows screenshot, version 1.7.</span></figcaption></figure>
+<figure><img src="pcho-desktop-a1d2.jpg" width="868" height="488" alt="A1-D2 on the desktop"><figcaption><b>A1-D2 on the desktop</b><span>Real Windows 11 screenshot. The robot stands on the wallpaper and shows a status on its display.</span></figcaption></figure>
+<figure><img src="pcho-desktop-okto.jpg" width="868" height="488" alt="Okto in its porthole" loading=lazy><figcaption><b>Okto in its porthole</b><span>Real Windows 11 screenshot. Parked in a corner while it waits.</span></figcaption></figure>
+<figure><img src="pcho-char-j4rv1s.jpg" width="900" height="960" alt="J4R-V1S, thrilled" loading=lazy><figcaption><b>J4R-V1S, thrilled</b><span>High-definition 3D render from the app.</span></figcaption></figure>
+<figure><img src="pcho-char-a1d2.jpg" width="900" height="960" alt="A1-D2, curious" loading=lazy><figcaption><b>A1-D2, curious</b><span>A tracked scout unit that tilts its dish and asks questions.</span></figcaption></figure>
+<figure><img src="pcho-char-okto.jpg" width="900" height="960" alt="Okto, joyful" loading=lazy><figcaption><b>Okto, joyful</b><span>An octopus in a porthole, arms up when it is happy.</span></figcaption></figure>
+<figure><img src="pcho-disk.jpg" width="1086" height="831" alt="Disk" loading=lazy><figcaption><b>Disk</b><span>What takes the space, as folders, files and a map. Sample data.</span></figcaption></figure>
+<figure><img src="pcho-performance.jpg" width="1086" height="856" alt="Performance" loading=lazy><figcaption><b>Performance</b><span>Load per program, counters and the optional frame-rate monitor. Sample data.</span></figcaption></figure>
+<figure><img src="pcho-events.jpg" width="1086" height="546" alt="Events" loading=lazy><figcaption><b>Events</b><span>Acknowledge, analyse, resolve, suppress or ignore, one or all at once. Sample data.</span></figcaption></figure>
+<figure><img src="pcho-memory.jpg" width="1086" height="546" alt="Memory" loading=lazy><figcaption><b>Memory</b><span>What the robot remembers. Edit, forget, restore, back up. Sample data.</span></figcaption></figure>
+<figure><img src="pcho-robot.jpg" width="1086" height="676" alt="Robot settings" loading=lazy><figcaption><b>Robot settings</b><span>Character, pop-ups, expressiveness, awareness and teleport effect.</span></figcaption></figure>
+<figure><img src="pcho-answers.jpg" width="1086" height="411" alt="Answer settings" loading=lazy><figcaption><b>Answer settings</b><span>Speed, reasoning, length, memory and creativity, with a response meter.</span></figcaption></figure>
+<figure><img src="pcho-games.jpg" width="1086" height="316" alt="Game and performance settings" loading=lazy><figcaption><b>Game and performance settings</b><span>Game detection, alert limits, slowdown policy and lists.</span></figcaption></figure>
+</div>
+<div class="ctl"><button type="button" id="prev" aria-label="Previous picture">&larr;</button><button type="button" id="next" aria-label="Next picture">&rarr;</button><span id="cnt" aria-live="polite"></span></div>
+
+<div class="need"><h2>Free conversation needs your own AI</h2>
+<p>The robot answers open questions through an AI service that you connect yourself. The app does not include an AI or an API key.</p>
+<ul><li>On your PC, free of charge: LM Studio or Ollama, found automatically</li><li>Online free tiers with your own key: OpenRouter, Groq, Gemini</li><li>Paid, with your own key: Anthropic, OpenAI</li></ul>
+<p>Without one, monitoring, events, the health score, the incident recorder, &ldquo;what changed&rdquo;, the instant diagnosis and settings commands still work.</p></div>
+
+<h2>What it does</h2>
+<div class="feat">
+<section><h3>Monitoring</h3><ul>
+<li>Watches Windows event logs, services, drivers and hardware</li>
+<li>Detects hardware changes between sessions</li>
+<li>&ldquo;Welcome back&rdquo; briefing: what happened while the app was closed</li>
+<li>Coverage page shows which sources are collecting and which are not</li>
+<li>Explains every problem in plain language</li></ul></section>
+<section><h3>Events</h3><ul>
+<li>States: new, acknowledged, suppressed, reopened, resolved, ignored, OK</li>
+<li>Acknowledge, analyse, resolve, suppress, ignore or mark OK, one or all at once</li>
+<li>Analyse a selected source or ask the robot about it</li>
+<li>Killed apps are labelled as ended by you, not as crashes</li></ul></section>
+<section><h3>Performance</h3><ul>
+<li>Live CPU, memory, disk, GPU, clock, frame rate and slowest frame</li>
+<li>Per-program and per-thread load</li>
+<li>Instant diagnosis: what is eating CPU, memory, disk or frames</li>
+<li>Optional frame monitor (PresentMon): average, 1% and 0.1% lows, stutters</li>
+<li>Advanced Windows counters on request</li></ul></section>
+<section><h3>Gaming</h3><ul>
+<li>Detects games by list, library folder or fullscreen app</li>
+<li>Flags background programs that interrupt a game</li>
+<li>Fixes with your approval: lower priority or close politely. Automatic fixing is off unless you choose it</li>
+<li>Protected system processes are never touched</li>
+<li>Post-game summary of what interrupted you</li></ul></section>
+<section><h3>Insight tools</h3><ul>
+<li>Health score 0&ndash;100 with the measured reasons and a trend</li>
+<li>Incident recorder: saves the minutes before a freeze or memory exhaustion</li>
+<li>&ldquo;What changed&rdquo;: new, removed and updated programs and startup entries</li></ul></section>
+<section><h3>Disk and cleanup</h3><ul>
+<li>Disk map: largest folders and files, zoom in and back</li>
+<li>Saved drive scans</li>
+<li>Duplicate and large-file finder, clean-up suggestions</li>
+<li>Startup programs list with enable and disable</li>
+<li>System file check and optimisation, with approval</li></ul></section>
+<section><h3>The desktop bot</h3><ul>
+<li>Three 3D characters: J4R-V1S, A1-D2 and Okto</li>
+<li>Lives on your desktop, stays on top, can hide in games or stay visible</li>
+<li>Does its own activities: gaming, reading, writing, coding, music, coffee, sleep, stargazing, drawing, browsing</li>
+<li>Mirrors what you are doing, for a while, then goes back to its own things</li>
+<li>191 emotes and 17 teleport effects</li>
+<li>Speech balloons styled to match each character</li></ul></section>
+<section><h3>Graphics</h3><ul>
+<li>GPU rendering (OpenGL) with low, standard and high quality</li>
+<li>Switches quality by itself when rendering is slow</li>
+<li>Smooth window resizing, idle frame-rate saving</li></ul></section>
+<section><h3>Voice</h3><ul>
+<li>Spoken answers with a separate voice for each character</li>
+<li>Voice speed per character, saved</li>
+<li>Microphone modes: off, wake word, always, live</li>
+<li>Live voice chat with barge-in: talk over the robot to interrupt it</li></ul></section>
+<section><h3>Control by chat</h3><ul>
+<li>Change any setting by telling the robot: talk less, voice off, hide, smaller, text size</li>
+<li>Text size button (reading glasses): double, half, a bit more or less, saved</li>
+<li>Talk level: silent, minimal, normal, chatty</li>
+<li>Answer length and speed, themes, shortcuts, always-on-top, quit</li>
+<li>Risky actions always ask first</li></ul></section>
+<section><h3>AI</h3><ul>
+<li>Local, free or paid AI source, each with its own key</li>
+<li>Reasoning limit keeps answers fast</li>
+<li>Answer-speed meter with matching sliders</li>
+<li>Needs your own AI connection for conversation</li></ul></section>
+<section><h3>Memory</h3><ul>
+<li>Persistent memory kept in a local database</li>
+<li>Readable categories; forget, restore, edit and back up</li>
+<li>Saved conversations with history</li></ul></section>
+<section><h3>Safety and privacy</h3><ul>
+<li>No destructive action without explicit approval</li>
+<li>Full audit trail of what it did</li>
+<li>No account, no advertising, no telemetry</li>
+<li>Your data stays on your PC, in the app's own private folder; Windows removes it when you uninstall the app</li>
+<li>No Windows notifications; starts with Windows only if you switch it on</li>
+<li>API keys kept in a separate file, never set from chat</li>
+<li>A cloud AI receives your question, the recent conversation and the PC information needed to answer it; a local AI keeps everything on your PC</li></ul></section>
+</div>
+
+<h2>Requirements</h2>
+<ul><li>Windows 10 or 11, 64-bit. Python is included in the Microsoft Store version.</li><li>About 150 MB of free disk space, plus room for its database</li><li>For open conversation: an AI connection, as described above</li><li>Optional: microphone and speakers for voice, a graphics card for high-definition 3D</li></ul>
+
+<h2>Things to say to it</h2>
+<ul><li>&ldquo;health score&rdquo;, &ldquo;what happened&rdquo;, &ldquo;what changed&rdquo;</li><li>&ldquo;what is eating my frames&rdquo;, &ldquo;acknowledge all events&rdquo;, &ldquo;talk less&rdquo;</li></ul>
+<p>It is not antivirus and does not replace backups.</p>
+</main>
+<footer><span>Omiros, Cyprus</span><span><a href="privacy.html">Privacy notice</a><a href="license.html">License agreement</a><a href="mailto:omiroskaseris@gmail.com">Support</a></span></footer>
+<script>
+{
+const r=document.getElementById("rail"),s=[...r.children],c=document.getElementById("cnt");let i=0;
+const at=()=>Math.max(0,Math.min(s.length-1,Math.round(r.scrollLeft/(s[0].offsetWidth+14))));
+const mark=()=>{i=at();c.textContent=(i+1)+" / "+s.length};
+const go=k=>r.scrollTo({left:((k+s.length)%s.length)*(s[0].offsetWidth+14),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+r.addEventListener("scroll",mark,{passive:true});
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+r.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(i+1);e.preventDefault()}if(e.key==="ArrowLeft"){go(i-1);e.preventDefault()}});
+mark();
+}
+</script>
+</body>
+</html>
