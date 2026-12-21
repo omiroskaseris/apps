@@ -23,6 +23,8 @@ h1,h2,h3,p,ul{margin:0;font-weight:400}
    One block per app. Texts are [English, Greek].
    version : "" hides the version line
    link    : "" shows "In development"; a URL shows "Available" and a download link
+   web     : optional; URL of an online version, shows "Open web version"
+   legal   : optional; [["privacy.html","privacy"],["license.html","license"]] adds the legal links
    cover   : image file for the wall; empty = the built-in illustration
    shots   : image files or URLs, e.g. ["shot1.png"]; empty = section hidden
    log     : [["v0.02","2026-12-21",["English","Greek"]]]; empty = section hidden */
@@ -30,6 +32,7 @@ const CONTACT = { github: "", email: "omiroskaseris@gmail.com" };
 
 const APPS = [
   { id: "pc-health-operator", name: "PC Health Operator", version: "v1.5", platform: "Windows", link: "", cover: "",
+    legal: [["privacy.html", "privacy"], ["license.html", "license"]],
     desc: ["PC health monitoring with a robot companion and AI chat.",
            "Παρακολούθηση της υγείας του υπολογιστή, με ρομπότ-βοηθό και συνομιλία AI."],
     features: [
@@ -41,7 +44,7 @@ const APPS = [
             "Windows. Φορητή: δεδομένα, αρχεία καταγραφής και ρυθμίσεις μένουν στον φάκελο της εφαρμογής."],
     shots: [], log: [] },
 
-  { id: "hort-cy", name: "Hort CY", version: "", platform: "Android", link: "", cover: "",
+  { id: "hort-cy", name: "Hort CY", version: "", platform: "Android", link: "", web: "https://omiroskaseris.github.io/", cover: "",
     desc: ["Vegetable growing guide for Cyprus.", "Οδηγός καλλιέργειας λαχανικών για την Κύπρο."],
     features: [
       ["Written for growing vegetables in Cyprus", "Γραμμένος για την καλλιέργεια λαχανικών στην Κύπρο"],
@@ -123,7 +126,7 @@ h3{font-size:14px;color:var(--dim);margin-bottom:10px}
 .wide{grid-column:1/-1}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .shots img{width:100%;display:block}
-.dl{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 26px;background:var(--amber);color:#121314;font-size:14px;font-weight:600;text-decoration:none}
+.dl{margin-right:12px;display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 26px;background:var(--amber);color:#121314;font-size:14px;font-weight:600;text-decoration:none}
 .next{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:12px;font-size:14px}
 .next a{display:flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}.next a:hover{color:var(--ink)}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -140,6 +143,8 @@ const T = {
   foot: ["Omiros, Cyprus", "Όμηρος, Κύπρος"],
   note: ["Covers are illustrations, not screenshots.", "Τα εξώφυλλα είναι εικονογραφήσεις, όχι στιγμιότυπα."],
   dev: ["In development", "Σε ανάπτυξη"], ok: ["Available", "Διαθέσιμο"],
+  online: ["Web version online", "Διαθέσιμη στο web"], open: ["Open web version", "Άνοιγμα στο web"],
+  legal: ["Legal", "Νομικά"], privacy: ["Privacy notice", "Πολιτική απορρήτου (αγγλικά)"], license: ["License agreement", "Άδεια χρήσης (αγγλικά)"],
   feat: ["Features", "Λειτουργίες"], req: ["Requirements", "Απαιτήσεις"], shots: ["Screenshots", "Στιγμιότυπα"],
   log: ["Changelog", "Αλλαγές"], get: ["Download", "Λήψη"], info: ["Details", "Στοιχεία"],
   plat: ["Platform", "Πλατφόρμα"], ver: ["Version", "Έκδοση"], stat: ["Status", "Κατάσταση"],
@@ -250,10 +255,10 @@ const wall = () => `<div class="wall">${APPS.map(a => `<a class="tile" href="#${
 
 const app = a => { const nx = APPS[(APPS.indexOf(a) + 1) % APPS.length];
   return `<div class="hero">${cover(a)}</div><article class="page"><h2 class="caps" tabindex="-1">${esc(a.name)}</h2><p class="lead">${x(a.desc)}</p>
-  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}
+  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}
   <div class="cols"><section><h3>${t("feat")}</h3><ul>${a.features.map(i => `<li>${x(i)}</li>`).join("")}</ul></section>
-  <section><h3>${t("info")}</h3><ul class="fact"><li><span>${t("plat")}</span><span>${esc(a.platform)}</span></li>${a.version ? `<li><span>${t("ver")}</span><span>${esc(a.version)}</span></li>` : ""}<li><span>${t("stat")}</span><span>${a.link ? t("ok") : t("dev")}</span></li></ul>
-  <h3>${t("req")}</h3><ul><li>${x(a.needs)}</li></ul></section>
+  <section><h3>${t("info")}</h3><ul class="fact"><li><span>${t("plat")}</span><span>${esc(a.platform)}</span></li>${a.version ? `<li><span>${t("ver")}</span><span>${esc(a.version)}</span></li>` : ""}<li><span>${t("stat")}</span><span>${a.link ? t("ok") : a.web ? t("online") : t("dev")}</span></li></ul>
+  <h3>${t("req")}</h3><ul><li>${x(a.needs)}</li></ul>${a.legal ? `<h3 style="margin-top:32px">${t("legal")}</h3><ul>${a.legal.map(l => `<li><a href="${esc(l[0])}">${t(l[1])}</a></li>`).join("")}</ul>` : ""}</section>
   ${a.shots.length ? `<section class="wide"><h3>${t("shots")}</h3><div class="shots">${a.shots.map(s => `<img src="${esc(s)}" alt="${esc(a.name)}" loading="lazy">`).join("")}</div></section>` : ""}
   ${a.log.length ? `<section class="wide"><h3>${t("log")}</h3><ul>${a.log.map(l => `<li>${esc(l[0])}, ${esc(l[1])}: ${x(l[2])}</li>`).join("")}</ul></section>` : ""}</div>
   <div class="next caps"><a href="#apps">${t("all")}</a><a href="#${esc(nx.id)}">${esc(nx.name)}</a></div></article>`; };

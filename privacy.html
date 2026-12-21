@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Health Operator - Privacy notice</title>
+<style>
+:root{color-scheme:dark;--bg:#121314;--ink:#efeeea;--dim:#a3a29d;--line:#37393b;--amber:#ffb020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.caps{text-transform:uppercase;letter-spacing:.09em}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:100px;padding:20px 35px}
+nav{display:flex;gap:26px;font-size:14px}nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}nav a:hover{color:var(--ink)}
+.site{font-size:28px;line-height:1.1;text-decoration:none}
+main{max-width:760px;margin:auto;padding:clamp(24px,4vw,48px) 16px 40px;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:400;margin:0}
+.ver{color:var(--dim);margin:14px 0 36px}
+h2{font-size:18px;font-weight:600;line-height:1.35;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;padding:30px 35px 44px;color:var(--dim);font-size:14px}
+@media(max-width:560px){header{flex-direction:column-reverse;align-items:flex-start;padding:20px 16px 10px}footer{padding-inline:16px}}
+@media print{:root{color-scheme:light;--bg:#fff;--ink:#000;--dim:#444;--line:#bbb}header,footer{display:none}}
+</style>
+</head>
+<body>
+<header class="caps"><nav><a href="./#apps">Apps</a><a href="./#pc-health-operator">PC Health Operator</a></nav><a class="site" href="./#apps">Omiros</a></header>
+<main>
+<h1>Privacy notice</h1>
+<p class="ver">PC Health Operator. Version 4 - 2026</p>
+<h2>Short version</h2>
+<p>PC Health Operator works on your computer. It has no account, no advertising, no analytics and no telemetry. The Licensor does not receive your data. Information leaves your computer only when you connect a cloud AI service yourself, and then only to that service.</p>
+<h2>1. What is stored, and where</h2>
+<p>Everything PC Health Operator creates is inside its own folder (the folder you extracted it to). Nothing is written to AppData, Program Files, or the user profile, with these exceptions, all of which you control: (a) the optional "Start with Windows" entry in the Windows registry (current user); (b) if you choose them in the installer, a shortcut on your Desktop and a shortcut in your Windows Startup folder; (c) if Python was missing and the installer installed it for you, Python is placed in the "python" folder inside this folder, and Python registers itself with Windows through a current-user uninstall entry in the registry; (d) a Windows setting that you approve PC Health Operator to change, such as Game Mode, which is shown before you approve, saved, and can be restored.</p>
+<p>Microsoft Store version: the program is installed by Windows and its folder cannot be written to, so the data listed below is kept in the app's private folder for your Windows account (under AppData\Local\Packages, managed by Windows). Windows removes it when you uninstall the app. There is no separate installer, no Python download and no shortcut. "Start with Windows" is controlled in Windows Settings &gt; Apps &gt; Startup.</p>
+<p>Stored in the folder:</p>
+<ul>
+<li>data/: the local database with your settings, the program's memory of facts about this computer (hardware, software and events it has observed), chat history, and an audit trail of actions it took or you approved;</li>
+<li>data/llm_secret.json: API keys you typed for AI services (never stored with ordinary settings);</li>
+<li>logs/: technical log files and crash reports. They contain error messages, file or program names involved, and the names of the last actions taken. Chat text is not written to the log;</li>
+<li>backups/, reports/, voice_cache/, characters/, legal/: copies of the database, reports you ask for, helper files for speech, the character files, and these documents.</li>
+</ul>
+<h2>2. What PC Health Operator looks at</h2>
+<p>To report on the health of your PC it reads: hardware and driver information, running programs and services, start-up entries, disk space and the names and sizes of files and folders you ask it to scan, and entries of the Windows event logs. It reads the program category in front of you (for example "game" or "browser") so the robot can react; no window contents are read. This information stays on your computer.</p>
+<h2>3. Microphone and voice</h2>
+<p>If you switch the microphone on, speech is recognised by the speech recogniser built into Windows on your computer. Audio is not recorded to disk and is not sent anywhere by PC Health Operator. Spoken replies are produced by the Windows speech engine on your computer. The microphone is off by default.</p>
+<h2>4. AI services</h2>
+<ul>
+<li>Local AI (for example LM Studio, Ollama or another server on your own computer): your questions and the information needed to answer them go to that server on your computer.</li>
+<li>Cloud AI (for example OpenAI, Anthropic, Google Gemini, Groq, OpenRouter): only if you enter a key and choose it. Then your question, recent conversation and the computer information needed to answer it are sent over the Internet to that provider. That provider is an independent controller of the data it receives; its terms and privacy policy apply. Do not ask questions containing information you do not want that provider to receive.</li>
+<li>PC Health Operator looks for a local AI server on this computer (127.0.0.1) at start; it does not scan your network.</li>
+</ul>
+<h2>5. Other network use</h2>
+<p>The program itself: none. PC Health Operator does not check for updates, does not send statistics, and does not contact the Licensor. Links such as "get an API key" open your web browser.</p>
+<p>The installer: if Python 3.10 or newer is not found on your computer, the installer downloads the Python installer from python.org, checks that it is signed by the Python Software Foundation, and installs it. For this, your computer connects to python.org, which sees the usual connection information (such as your IP address) under its own privacy policy. The Licensor receives nothing. If you prefer, install Python yourself first.</p>
+<h2>6. Your control and rights</h2>
+<p>Because the data is on your computer, you control it. You can read it, copy it, and delete it: closing the program and deleting its folder removes everything it stored. Before that, use the uninstaller (or switch off "Start with Windows" in Settings, and delete the Desktop and Startup shortcuts if you chose them). If the installer installed Python for you, remove its Windows entry under Settings &gt; Apps &gt; Installed apps &gt; Python. If data protection law (such as the GDPR) applies, the Licensor holds none of your personal data from this software and so cannot give access to or delete it; the rights you have against a cloud AI provider are exercised with that provider.</p>
+<h2>7. Children</h2>
+<p>The Software is not directed at children under 16.</p>
+<h2>8. Changes</h2>
+<p>A new version of this notice may come with an update; the version number is shown at the top.</p>
+<h2>9. Contact</h2>
+<p>Omiros Kaseris - <a href="mailto:omiroskaseris@gmail.com">omiroskaseris@gmail.com</a></p>
+</main>
+<footer><span>Omiros, Cyprus</span><a href="license.html">License agreement</a></footer>
+</body>
+</html>
