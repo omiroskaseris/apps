@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PC Health Operator</title>
-<meta name="description" content="A Windows PC health monitor with a 3D desktop robot. It shows what is slowing your PC, in plain words.">
+<meta name="description" content="A 3D robot that watches your Windows PC, tells you in plain words what is slowing it down or crashing, and asks before it changes anything.">
+<link rel="canonical" href="https://omiroskaseris.github.io/apps/pc-health-operator.html">
+<meta property="og:title" content="PC Health Operator"><meta property="og:description" content="A 3D robot that watches your Windows PC, tells you in plain words what is slowing it down or crashing, and asks before it changes anything."><meta property="og:type" content="website"><meta property="og:url" content="https://omiroskaseris.github.io/apps/pc-health-operator.html"><meta property="og:image" content="https://omiroskaseris.github.io/apps/pcho-trailer.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:dark;--bg:#121314;--ink:#efeeea;--dim:#a3a29d;--line:#37393b;--amber:#ffb020}
 *{box-sizing:border-box;min-width:0}
@@ -23,51 +25,59 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;pa
 @media(max-width:560px){header{flex-direction:column-reverse;align-items:flex-start;padding:20px 16px 10px}footer{padding-inline:16px}}
 @media print{:root{color-scheme:light;--bg:#fff;--ink:#000;--dim:#444;--line:#bbb}header,footer{display:none}}
 h3{font-size:15px;font-weight:600;margin:0 0 8px}
-.lead{font-size:20px;line-height:1.5;color:var(--dim);max-width:52ch;margin:14px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;padding:0;list-style:none;color:var(--dim);font-size:15px}.facts li{margin:0}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin-top:40px}
-figure{flex:0 0 100%;margin:0;scroll-snap-align:start;background:#0a0b0c}
-figure img{display:block;width:100%;height:min(62vh,640px);object-fit:contain}
-figcaption{padding:14px 2px 6px;background:var(--bg)}figcaption b{display:block;font-weight:600}figcaption span{color:var(--dim);font-size:15px}
-.ctl{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--dim)}
-.ctl button{min-width:48px;min-height:44px;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}.ctl button:hover{border-color:var(--amber)}
-.need{border-left:3px solid var(--amber);padding:2px 0 2px 20px;margin-top:48px}.need h2{margin-top:0}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 40px;margin-top:22px}
 .feat section{border-top:1px solid var(--line);padding-top:16px}.feat ul{color:var(--dim);font-size:15.5px;padding-left:18px;margin:0}.feat li{margin-bottom:6px}
-@media(max-width:700px){.rail{align-items:flex-start}figure img{height:auto;max-height:70vh}}
 footer a{margin-right:22px}
+main{max-width:1240px;padding-top:0}
+.hero{position:relative;border-radius:28px;padding:clamp(28px,5vw,64px) clamp(20px,4.5vw,60px);background:radial-gradient(60% 90% at 100% 0,#ff5fd2,transparent 70%),radial-gradient(60% 90% at 0 100%,#2b7bff,transparent 70%),radial-gradient(40% 60% at 75% 100%,#ff9a3d,transparent 70%),#5a24d6;color:#fff}
+.hero h1{font-size:clamp(38px,6.6vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1;max-width:11ch}
+.lead{font-size:clamp(18px,2vw,23px);line-height:1.45;max-width:36ch;margin:20px 0 26px}
+.buy{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:#fff;color:#2a1147;font-weight:700;font-size:18px;text-decoration:none}.buy:hover{background:#ffe9a8}.buy:focus-visible{outline-color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin:20px 0 0;padding:0;list-style:none;font-size:15.5px}.facts li{margin:0}
+.hero .g{display:grid;gap:clamp(24px,4vw,48px);align-items:center}.hero video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#160a36;box-shadow:0 24px 70px #0007}
+.vn{font-size:14px;margin:10px 0 0}
+@media(min-width:940px){.hero .g{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.sc{display:grid;gap:22px clamp(24px,4vw,56px);align-items:center;margin-top:clamp(56px,8vw,104px)}
+.im{display:block;border-radius:18px;overflow:hidden;box-shadow:0 0 90px -20px var(--a)}.im img{display:block;width:100%;height:auto}
+.tx h2{margin:0 0 14px;font-weight:700;letter-spacing:-.02em;font-size:clamp(26px,2.8vw,36px)}.tx h2::before{content:"";display:block;width:64px;height:6px;border-radius:3px;margin-bottom:18px;background:linear-gradient(90deg,var(--a),var(--b))}
+.q{color:var(--dim)}.say{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:15px}.say span{color:var(--dim);margin-right:4px}
+kbd{font:inherit;border:1px solid var(--b);border-radius:18px;padding:4px 14px}
+@media(min-width:940px){.sc{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.sc:nth-of-type(even) .im{order:2}.sc:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
+.real{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}.real figure{margin:0}.real img{display:block;width:100%;height:auto;border-radius:12px}.real figcaption{color:var(--dim);font-size:15px;padding-top:10px}
+.rest{margin-top:clamp(64px,9vw,120px)}.rest h2{font-weight:700}
+.end{margin-top:clamp(64px,9vw,110px);border-radius:28px;padding:clamp(32px,5vw,64px) 24px;text-align:center;color:#fff;background:linear-gradient(100deg,#ff7a1f,#f0288a 35%,#8a2be2 68%,#2b5bff)}.end h2{margin:0 0 10px;font-weight:700;font-size:clamp(28px,4vw,46px)}.end p{margin:0 auto 24px}
+@media print{.hero,.end{background:none;color:#000}.hero video{display:none}}
 </style>
 </head>
 <body>
 <header class="caps"><nav><a href="./#apps">Apps</a><a href="./#about">About</a></nav><a class="site" href="./#apps" aria-label="Omiros">𝒪ℳℋℛ𝒪𝒮</a></header>
 <main>
+<div class="hero"><div class="g"><div>
 <h1>PC Health Operator</h1>
-<p class="lead">A PC health monitor with a 3D desktop robot. It tells you what is slowing your PC, in plain words, from measurements and not guesses.</p>
-<ul class="facts"><li>Version 1.4</li><li>Windows 10 and 11, 64-bit</li><li>In preparation for the Microsoft Store</li></ul>
+<p class="lead">Your Windows PC, explained by a robot. It finds what slows it down or crashes, says it in plain words, and asks before it touches anything.</p>
+<a class="buy" href="https://apps.microsoft.com/detail/9ND798ZB15QV">Get it in the Microsoft Store</a>
+<ul class="facts"><li>One payment, no subscription</li><li>No ads, no account</li><li>Windows 10 and 11, 64-bit</li></ul>
+</div><div><video controls playsinline preload="none" poster="pcho-trailer.jpg" width="1920" height="1080" aria-label="Trailer, 52 seconds, with music"><source src="pcho-trailer.mp4" type="video/mp4"><a href="pcho-trailer.mp4">Watch the trailer</a></video><p class="vn">52 seconds, with music. The app is shown with sample data.</p></div></div></div>
 
-<div class="rail" id="rail" tabindex="0" role="region" aria-label="Pictures of the app">
-<figure><img src="pcho-assistant.jpg" width="1400" height="930" alt="Assistant"><figcaption><b>Assistant</b><span>A plain-language briefing of what needs your review, and the chat with the robot. Real Windows screenshot.</span></figcaption></figure>
-<figure><img src="pcho-desktop-a1d2.jpg" width="868" height="488" alt="A1-D2 on the desktop"><figcaption><b>A1-D2 on the desktop</b><span>Real Windows 11 screenshot. The robot stands on the wallpaper and shows a status on its display.</span></figcaption></figure>
-<figure><img src="pcho-desktop-okto.jpg" width="868" height="488" alt="Okto in its porthole" loading=lazy><figcaption><b>Okto in its porthole</b><span>Real Windows 11 screenshot. Parked in a corner while it waits.</span></figcaption></figure>
-<figure><img src="pcho-char-j4rv1s.jpg" width="900" height="960" alt="J4R-V1S, thrilled" loading=lazy><figcaption><b>J4R-V1S, thrilled</b><span>High-definition 3D render from the app.</span></figcaption></figure>
-<figure><img src="pcho-char-a1d2.jpg" width="900" height="960" alt="A1-D2, curious" loading=lazy><figcaption><b>A1-D2, curious</b><span>A tracked scout unit that tilts its dish and asks questions.</span></figcaption></figure>
-<figure><img src="pcho-char-okto.jpg" width="900" height="960" alt="Okto, joyful" loading=lazy><figcaption><b>Okto, joyful</b><span>An octopus in a porthole, arms up when it is happy.</span></figcaption></figure>
-<figure><img src="pcho-disk.jpg" width="1086" height="831" alt="Disk" loading=lazy><figcaption><b>Disk</b><span>What takes the space, as folders, files and a map. Sample data.</span></figcaption></figure>
-<figure><img src="pcho-performance.jpg" width="1086" height="856" alt="Performance" loading=lazy><figcaption><b>Performance</b><span>Load per program, counters and the optional frame-rate monitor. Sample data.</span></figcaption></figure>
-<figure><img src="pcho-events.jpg" width="1086" height="546" alt="Events" loading=lazy><figcaption><b>Events</b><span>Acknowledge, analyse, resolve, suppress or ignore, one or all at once. Sample data.</span></figcaption></figure>
-<figure><img src="pcho-memory.jpg" width="1086" height="546" alt="Memory" loading=lazy><figcaption><b>Memory</b><span>What the robot remembers. Edit, forget, restore, back up. Sample data.</span></figcaption></figure>
-<figure><img src="pcho-robot.jpg" width="1086" height="676" alt="Robot settings" loading=lazy><figcaption><b>Robot settings</b><span>Character, pop-ups, expressiveness, awareness and teleport effect.</span></figcaption></figure>
-<figure><img src="pcho-answers.jpg" width="1086" height="411" alt="Answer settings" loading=lazy><figcaption><b>Answer settings</b><span>Speed, reasoning, length, memory and creativity, with a response meter.</span></figcaption></figure>
-<figure><img src="pcho-games.jpg" width="1086" height="316" alt="Game and performance settings" loading=lazy><figcaption><b>Game and performance settings</b><span>Game detection, alert limits, slowdown policy and lists.</span></figcaption></figure>
-</div>
-<div class="ctl"><button type="button" id="prev" aria-label="Previous picture">&larr;</button><button type="button" id="next" aria-label="Next picture">&rarr;</button><span id="cnt" aria-live="polite"></span></div>
+<section class="sc" style="--a:#b0308f;--b:#ff8a5a"><a class="im" href="pcho-speaks-up.webp" aria-label="Open the picture: It speaks up. You decide."><img src="pcho-speaks-up.webp" width="1600" height="900" alt="It speaks up. You decide."></a><div class="tx"><h2>It speaks up. You decide.</h2><p>You are in a game. A browser in the background takes 46% of the processor. The robot on your desktop tells you which program it is and offers three buttons: lower its priority, close it, or ignore it.</p><p class="q">Press one and it acts. It then reads the result back to be sure that it worked, and restores the priority when the load ends.</p></div></section>
+<section class="sc" style="--a:#0b6bff;--b:#31e0ff"><a class="im" href="pcho-frames.webp" aria-label="Open the picture: See what eats your frames"><img src="pcho-frames.webp" width="1600" height="900" alt="See what eats your frames" loading=lazy></a><div class="tx"><h2>See what eats your frames</h2><p>Processor, graphics card, memory, disk and frame rate on one page, with every program behind the load listed by name. &ldquo;Measure now and explain&rdquo; turns the numbers into a sentence.</p><p class="q">Frame rate, 1% lows and stutters need the free PresentMon tool.</p><p class="say"><span>Say or type</span><kbd>what is eating my frames</kbd><kbd>monitor my fps</kbd></p></div></section>
+<section class="sc" style="--a:#6a2cf0;--b:#ff5fd2"><a class="im" href="pcho-ask.webp" aria-label="Open the picture: Ask it like you would ask a friend"><img src="pcho-ask.webp" width="1600" height="900" alt="Ask it like you would ask a friend" loading=lazy></a><div class="tx"><h2>Ask it like you would ask a friend</h2><p>The verdict comes first: which program competes with the one you are using. Then the proof, measured at that moment. Then what you can do about it.</p><p class="q">These answers come from measurements and work without any AI.</p><p class="say"><span>Say or type</span><kbd>what is slowing my pc</kbd><kbd>health score</kbd></p></div></section>
+<section class="sc" style="--a:#ff7a1f;--b:#ffd23f"><a class="im" href="pcho-your-yes.webp" aria-label="Open the picture: Nothing changes without your yes"><img src="pcho-your-yes.webp" width="1600" height="900" alt="Nothing changes without your yes" loading=lazy></a><div class="tx"><h2>Nothing changes without your yes</h2><p>It says what it is about to do, whether it can be undone, and waits for &ldquo;yes&rdquo;. Protected system processes are never touched.</p><p class="q">Automatic fixes exist, but they are off until you switch them on yourself.</p><p class="say"><span>Say or type</span><kbd>lower priority of browser.exe</kbd></p></div></section>
+<section class="sc" style="--a:#f0288a;--b:#7a2bff"><a class="im" href="pcho-voice.webp" aria-label="Open the picture: Say its name. Then just talk."><img src="pcho-voice.webp" width="1600" height="900" alt="Say its name. Then just talk." loading=lazy></a><div class="tx"><h2>Say its name. Then just talk.</h2><p>After its name it keeps listening for as long as you choose, 20 seconds to begin with. Start speaking and it goes quiet to hear you. Click the robot and it stops that answer.</p><p class="q">It uses Windows speech recognition. A local or online speech service that you connect understands better. Typing works too: Alt+T opens the chat from anywhere.</p><p class="say"><span>Say or type</span><kbd>talk less</kbd><kbd>be quiet for an hour</kbd></p></div></section>
+<section class="sc" style="--a:#f2383a;--b:#ffb03d"><a class="im" href="pcho-crashes.webp" aria-label="Open the picture: Every crash, in plain words"><img src="pcho-crashes.webp" width="1600" height="900" alt="Every crash, in plain words" loading=lazy></a><div class="tx"><h2>Every crash, in plain words</h2><p>Crashes, failed services and unexpected restarts from the Windows logs, the most serious on top, with when it happened and how often it came back.</p><p class="q">The incident recorder keeps the minutes before a freeze or a memory shortage, so there is something to look at afterwards.</p><p class="say"><span>Say or type</span><kbd>what happened</kbd><kbd>acknowledge all events</kbd></p></div></section>
+<section class="sc" style="--a:#00a87e;--b:#b6ff5c"><a class="im" href="pcho-disk.webp" aria-label="Open the picture: Find what fills your drive"><img src="pcho-disk.webp" width="1600" height="900" alt="Find what fills your drive" loading=lazy></a><div class="tx"><h2>Find what fills your drive</h2><p>Every folder and file is drawn by size and coloured by type. Old backups and forgotten videos stand out at once.</p><p class="q">Temporary files can be cleaned after you approve it.</p><p class="say"><span>Say or type</span><kbd>how much disk space do I have</kbd></p></div></section>
+<section class="sc" style="--a:#12a99b;--b:#fff04d"><a class="im" href="pcho-what-changed.webp" aria-label="Open the picture: It worked yesterday. What changed?"><img src="pcho-what-changed.webp" width="1600" height="900" alt="It worked yesterday. What changed?" loading=lazy></a><div class="tx"><h2>It worked yesterday. What changed?</h2><p>See which programs and startup entries were added, removed or updated since the last check, also the ones that installed themselves quietly.</p><p class="say"><span>Say or type</span><kbd>what changed</kbd></p></div></section>
+<section class="sc" style="--a:#d23bff;--b:#ff9f1c"><a class="im" href="pcho-companions.webp" aria-label="Open the picture: Three companions. Over 150 expressions."><img src="pcho-companions.webp" width="1600" height="900" alt="Three companions. Over 150 expressions." loading=lazy></a><div class="tx"><h2>Three companions. Over 150 expressions.</h2><p>J4R-V1S, the tracked scout A1-D2, and Okto the octopus in its porthole. They live in the app and on your desktop, and react to what you do and to how your PC feels.</p><p class="q">Set the size and how much it talks, or hide it.</p><p class="say"><span>Say or type</span><kbd>show all your emotions</kbd><kbd>make the robot smaller</kbd></p></div></section>
+<section class="sc" style="--a:#4338ff;--b:#22d3ff"><a class="im" href="pcho-your-ai.webp" aria-label="Open the picture: Bring your own AI, or use none"><img src="pcho-your-ai.webp" width="1600" height="900" alt="Bring your own AI, or use none" loading=lazy></a><div class="tx"><h2>Bring your own AI, or use none</h2><p>For open conversation, connect a local AI such as LM Studio or Ollama, or an online service with your own key. An AI service is not included, and online providers may charge you.</p><p class="q">Without one, monitoring, events, the health score, the diagnosis, &ldquo;what changed&rdquo; and all settings commands still work.</p></div></section>
 
-<div class="need"><h2>Free conversation needs your own AI</h2>
-<p>The robot answers open questions through an AI service that you connect yourself. The app does not include an AI or an API key.</p>
-<ul><li>On your PC, free of charge: LM Studio or Ollama, found automatically</li><li>Online free tiers with your own key: OpenRouter, Groq, Gemini</li><li>Paid, with your own key: Anthropic, OpenAI</li></ul>
-<p>Without one, monitoring, events, the health score, the incident recorder, &ldquo;what changed&rdquo;, the instant diagnosis and settings commands still work.</p></div>
+<div class="rest"><h2>On a real desktop</h2>
+<p>Unedited Windows 11 screenshots.</p>
+<div class="real">
+<figure><img src="pcho-desktop-a1d2.jpg" width="868" height="488" alt="A1-D2 standing on a Windows 11 desktop" loading=lazy><figcaption>A1-D2 stands on the wallpaper and shows a status on its display.</figcaption></figure>
+<figure><img src="pcho-desktop-okto.jpg" width="868" height="488" alt="Okto in its porthole on a Windows 11 desktop" loading=lazy><figcaption>Okto, parked in a corner while it waits.</figcaption></figure>
+</div></div>
 
-<h2>What it does</h2>
+<div class="rest"><h2>Everything it does</h2>
 <div class="feat">
 <section><h3>Monitoring</h3><ul>
 <li>Watches Windows event logs, services, drivers and hardware</li>
@@ -79,7 +89,7 @@ footer a{margin-right:22px}
 <li>States: new, acknowledged, suppressed, reopened, resolved, ignored, OK</li>
 <li>Acknowledge, analyse, resolve, suppress, ignore or mark OK, one or all at once</li>
 <li>Analyse a selected source or ask the robot about it</li>
-<li>Killed apps are labelled as ended by you, not as crashes</li></ul></section>
+<li>Programs you closed are labelled as ended by you, not as crashes</li></ul></section>
 <section><h3>Performance</h3><ul>
 <li>Live CPU, memory, disk, GPU, clock, frame rate and slowest frame</li>
 <li>Per-program and per-thread load</li>
@@ -116,8 +126,9 @@ footer a{margin-right:22px}
 <section><h3>Voice</h3><ul>
 <li>Spoken answers with a separate voice for each character</li>
 <li>Voice speed per character, saved</li>
-<li>Microphone modes: off, wake word, always, live</li>
-<li>Live voice chat with barge-in: talk over the robot to interrupt it</li></ul></section>
+<li>Microphone modes: off, its name, always, live</li>
+<li>Speech recognition by Windows, by a local model, or by an online service with your own key</li>
+<li>Live voice chat that you can interrupt by talking</li></ul></section>
 <section><h3>Control by chat</h3><ul>
 <li>Change any setting by telling the robot: talk less, voice off, hide, smaller, text size</li>
 <li>Text size button (reading glasses): double, half, a bit more or less, saved</li>
@@ -140,28 +151,16 @@ footer a{margin-right:22px}
 <li>Your data stays on your PC, in the app's own private folder; Windows removes it when you uninstall the app</li>
 <li>No Windows notifications; starts with Windows only if you switch it on</li>
 <li>API keys kept in a separate file, never set from chat</li>
-<li>A cloud AI receives your question, the recent conversation and the PC information needed to answer it; a local AI keeps everything on your PC</li></ul></section>
+<li>An online AI that you connect receives your question, the recent conversation and the PC information needed to answer it; an online speech service receives the sentences the microphone hears. Local ones keep everything on your PC</li></ul></section>
+</div>
 </div>
 
-<h2>Requirements</h2>
-<ul><li>Windows 10 or 11, 64-bit. Python is included in the Microsoft Store version.</li><li>About 150 MB of free disk space, plus room for its database</li><li>For open conversation: an AI connection, as described above</li><li>Optional: microphone and speakers for voice, a graphics card for high-definition 3D</li></ul>
+<div class="rest"><h2>Requirements</h2>
+<ul><li>Windows 10 or 11, 64-bit. Python is included in the Microsoft Store version.</li><li>About 150 MB of free disk space, plus room for its database</li><li>For open conversation: an AI connection of your own</li><li>Optional: microphone and speakers for voice, a graphics card for high-definition 3D</li></ul>
+<p>The program is in English. It is not antivirus and does not replace backups.</p></div>
 
-<h2>Things to say to it</h2>
-<ul><li>&ldquo;health score&rdquo;, &ldquo;what happened&rdquo;, &ldquo;what changed&rdquo;</li><li>&ldquo;what is eating my frames&rdquo;, &ldquo;acknowledge all events&rdquo;, &ldquo;talk less&rdquo;</li></ul>
-<p>It is not antivirus and does not replace backups.</p>
+<div class="end"><h2>Let it look after your PC</h2><p>One payment. No subscription, no advertising, no telemetry.</p><a class="buy" href="https://apps.microsoft.com/detail/9ND798ZB15QV">Get it in the Microsoft Store</a></div>
 </main>
 <footer><span>Omiros, Cyprus</span><span><a href="privacy.html">Privacy notice</a><a href="license.html">License agreement</a><a href="mailto:omiroskaseris@gmail.com">Support</a></span></footer>
-<script>
-{
-const r=document.getElementById("rail"),s=[...r.children],c=document.getElementById("cnt");let i=0;
-const at=()=>Math.max(0,Math.min(s.length-1,Math.round(r.scrollLeft/(s[0].offsetWidth+14))));
-const mark=()=>{i=at();c.textContent=(i+1)+" / "+s.length};
-const go=k=>r.scrollTo({left:((k+s.length)%s.length)*(s[0].offsetWidth+14),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-r.addEventListener("scroll",mark,{passive:true});
-prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
-r.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(i+1);e.preventDefault()}if(e.key==="ArrowLeft"){go(i-1);e.preventDefault()}});
-mark();
-}
-</script>
 </body>
 </html>
